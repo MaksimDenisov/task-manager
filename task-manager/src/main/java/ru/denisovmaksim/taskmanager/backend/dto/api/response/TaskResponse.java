@@ -1,4 +1,4 @@
-package ru.denisovmaksim.taskmanager.backend.dto.api;
+package ru.denisovmaksim.taskmanager.backend.dto.api.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 

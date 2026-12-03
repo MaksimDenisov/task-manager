@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ru.denisovmaksim.taskmanager.backend.config.ApiPath;
-import ru.denisovmaksim.taskmanager.backend.dto.api.UserRequest;
-import ru.denisovmaksim.taskmanager.backend.dto.api.UserResponse;
+import ru.denisovmaksim.taskmanager.backend.dto.api.request.UserRequest;
+import ru.denisovmaksim.taskmanager.backend.dto.api.response.UserResponse;
 import ru.denisovmaksim.taskmanager.backend.model.CustomUserDetails;
 import ru.denisovmaksim.taskmanager.backend.service.UserService;
 

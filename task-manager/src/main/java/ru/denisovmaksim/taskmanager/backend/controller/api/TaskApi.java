@@ -9,12 +9,11 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
-import ru.denisovmaksim.taskmanager.backend.dto.api.ErrorResponse;
-import ru.denisovmaksim.taskmanager.backend.dto.api.TaskRequest;
-import ru.denisovmaksim.taskmanager.backend.dto.api.TaskResponse;
+import ru.denisovmaksim.taskmanager.backend.dto.api.request.TaskRequest;
+import ru.denisovmaksim.taskmanager.backend.dto.api.response.ErrorResponse;
+import ru.denisovmaksim.taskmanager.backend.dto.api.response.TaskResponse;
+import ru.denisovmaksim.taskmanager.backend.dto.api.response.TasksResponse;
 import ru.denisovmaksim.taskmanager.backend.model.CustomUserDetails;
-
-import java.util.List;
 
 @Tag(name = "Tasks", description = "Operation with tasks")
 @SecurityRequirement(name = "bearerAuth")
@@ -25,7 +24,7 @@ public interface TaskApi {
                     description = "Get list of tasks",
                     content = @Content(
                             mediaType = "application/json",
-                            schema = @Schema(implementation = TaskResponse.class)
+                            schema = @Schema(implementation = TasksResponse.class)
                     )),
             @ApiResponse(responseCode = "401",
                     description = "Unauthorized",
@@ -34,7 +33,7 @@ public interface TaskApi {
                             schema = @Schema(implementation = ErrorResponse.class)
                     ))
     })
-    ResponseEntity<List<TaskResponse>> getAll(CustomUserDetails userDetails);
+    ResponseEntity<TasksResponse> getAll(CustomUserDetails userDetails);
 
     @Operation(summary = "Create new task", description = "Create task and return created task with Location header")
     @ApiResponses({
@@ -107,7 +106,7 @@ public interface TaskApi {
                     ))
     })
     ResponseEntity<TaskResponse> completeTask(CustomUserDetails userDetails,
-                    @Parameter(description = "Task ID") Long taskId);
+                                              @Parameter(description = "Task ID") Long taskId);
 
     @Operation(summary = "Reopen task", description = "Mark task as incompleted")
     @ApiResponses({
@@ -126,7 +125,7 @@ public interface TaskApi {
                     ))
     })
     ResponseEntity<TaskResponse> reopenTask(CustomUserDetails userDetails,
-                    @Parameter(description = "Task ID") Long taskId);
+                                            @Parameter(description = "Task ID") Long taskId);
 
     @Operation(summary = "Delete task", description = "Delete task")
     @ApiResponses({
