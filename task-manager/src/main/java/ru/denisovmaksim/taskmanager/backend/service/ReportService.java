@@ -19,6 +19,8 @@ public class ReportService {
     private final UserRepository userRepository;
 
     public List<UserInternalResp> findUsersWithIncompleteTasksOrCompletedBetween(
+            Long fromId,
+            Integer count,
             LocalDateTime startDateTime,
             LocalDateTime endDateTime) {
         startDateTime = ifNullGet(startDateTime, LocalDateTime.MIN);
@@ -26,7 +28,7 @@ public class ReportService {
         ZoneId zone = ZoneId.systemDefault();
         Instant start = startDateTime.atZone(zone).toInstant();
         Instant end = endDateTime.atZone(zone).toInstant();
-        return userRepository.findUsersWithIncompleteTasksOrCompletedBetween(start, end)
+        return userRepository.findUsersWithIncompleteTasksOrCompletedBetween(fromId, count, start, end)
                 .stream()
                 .map(user -> new UserInternalResp(user.getId(), user.getEmail()))
                 .toList();

@@ -48,6 +48,11 @@ make run-mail-sender
 | Kafka        | 9092      | Kafka broker |
 | Kafka UI     | 8084      | Kafka management UI |
 
+## Development variables
+
+| Key | Value |
+|:------------|:-----------:|
+|internal-token| internal-token|
 
 
 

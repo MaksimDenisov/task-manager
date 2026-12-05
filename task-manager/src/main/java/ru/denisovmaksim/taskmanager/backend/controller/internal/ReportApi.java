@@ -10,10 +10,10 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import ru.denisovmaksim.taskmanager.backend.dto.internal.UserInternalResp;
+import ru.denisovmaksim.taskmanager.backend.dto.internal.UsersInternalResp;
 import ru.denisovmaksim.taskmanager.backend.model.User;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Tag(name = "Report", description = "Get report for all users")
 @SecurityRequirement(name = "internalToken")
@@ -21,8 +21,8 @@ public interface ReportApi {
 
     @Operation(summary = "Get all users tasks",
             description = """
-                    Finds all users who have tasks completed within
-                    the last 24 hours and/or have incomplete tasks remaining
+                    Finds all users who have tasks completed between
+                    startDateTime and endDateTime and/or have incomplete tasks remaining
                     """)
     @ApiResponses({
             @ApiResponse(responseCode = "200",
@@ -32,8 +32,9 @@ public interface ReportApi {
                             schema = @Schema(implementation = UserInternalResp.class)
                     ))
     })
-    ResponseEntity<List<UserInternalResp>> findUsersWithIncompleteTasksOrCompletedBetween(
-            LocalDateTime dateTime, LocalDateTime endDateTime);
+    ResponseEntity<UsersInternalResp> findUsersWithIncompleteTasksOrCompletedBetween(
+            Long fromId, Integer count,
+            LocalDateTime startDateTime, LocalDateTime endDateTime);
 
 
     ResponseEntity<User> getUserWithIncompleteTasksOrCompletedBetween(
