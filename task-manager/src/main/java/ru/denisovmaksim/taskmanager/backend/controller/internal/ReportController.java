@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ru.denisovmaksim.taskmanager.backend.config.InternalPath;
 import ru.denisovmaksim.taskmanager.backend.dto.internal.UserInternalResp;
+import ru.denisovmaksim.taskmanager.backend.dto.internal.UsersInternalResp;
 import ru.denisovmaksim.taskmanager.backend.model.User;
 import ru.denisovmaksim.taskmanager.backend.service.ReportService;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -24,12 +26,15 @@ public class ReportController implements ReportApi {
 
     @Override
     @GetMapping("/users-tasks")
-    public ResponseEntity<List<UserInternalResp>> findUsersWithIncompleteTasksOrCompletedBetween(
-            @RequestParam(required = false) LocalDateTime startDateTime,
-            @RequestParam(required = false) LocalDateTime endDateTime) {
+    public ResponseEntity<UsersInternalResp> findUsersWithIncompleteTasksOrCompletedBetween(
+            @RequestParam LocalDate from,
+            @RequestParam LocalDate to,
+            @RequestParam(required = false, defaultValue = "0") Long fromId,
+            @RequestParam(required = false, defaultValue = "100") Integer limit) {
         List<UserInternalResp> users =
-                reportService.findUsersWithIncompleteTasksOrCompletedBetween(startDateTime, endDateTime);
-        return ResponseEntity.ok(users);
+                reportService.findUsersWithIncompleteTasksOrCompletedBetween(from, to, fromId, limit);
+        UsersInternalResp usersInternalResp = new UsersInternalResp(fromId, limit, users);
+        return ResponseEntity.ok(usersInternalResp);
     }
 
     @GetMapping("/{userId}/tasks")

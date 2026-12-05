@@ -2,16 +2,16 @@ package ru.denisovmaksim.taskmanager.scheduler.client;
 
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.service.annotation.GetExchange;
-import ru.denisovmaksim.taskmanager.scheduler.dto.UserResponse;
+import ru.denisovmaksim.taskmanager.scheduler.dto.UsersInternalResp;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface TaskManagerClient {
 
     @GetExchange("/internal/report/users-tasks")
-    List<UserResponse> getUsersWithTasks(
-            @RequestParam("startDateTime") LocalDateTime startDateTime,
-            @RequestParam("endDateTime") LocalDateTime endDateTime
+    UsersInternalResp getUsersWithTasks(
+            @RequestParam("from") LocalDate startDateTime,
+            @RequestParam("to") LocalDate endDateTime
     );
 }

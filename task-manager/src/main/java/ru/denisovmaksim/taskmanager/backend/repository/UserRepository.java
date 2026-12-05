@@ -16,13 +16,17 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Query(
             """
                     SELECT DISTINCT u from Task t JOIN  t.user u
-                                WHERE t.isDone = FALSE
-                                OR (t.completedAt >= :start AND t.completedAt < :end)
-                                ORDER BY u.id
+                                WHERE u.id > :fromId
+                                AND
+                                (t.isDone = FALSE OR (t.completedAt >= :start AND t.completedAt < :end))
+                                ORDER BY u.id LIMIT :count
                     """
     )
-    List<User> findUsersWithIncompleteTasksOrCompletedBetween(@Param("start") Instant start,
-                                                              @Param("end") Instant end);
+    List<User> findUsersWithIncompleteTasksOrCompletedBetween(
+            @Param("fromId") Long fromId,
+            @Param("count") Integer count,
+            @Param("start") Instant start,
+            @Param("end") Instant end);
 
 
     @Query(
