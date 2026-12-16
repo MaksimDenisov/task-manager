@@ -7,8 +7,6 @@ import ru.denisovmaksim.taskmanager.scheduler.client.TaskManagerClient;
 import ru.denisovmaksim.taskmanager.scheduler.dto.UsersInternalResp;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Slf4j
 @Component
@@ -21,6 +19,6 @@ public class ReportService {
         log.info("Generate reports");
         LocalDate date = LocalDate.now().minusDays(1);
         UsersInternalResp u = taskManagerClient.getUsersWithTasks(date, date);
-
+        log.info(u.toString());
     }
 }

@@ -16,7 +16,7 @@ run-mail-sender:
 
 
 run-dev:
-	docker compose -f compose.yml -f compose.dev.yml up
+	docker compose -f compose.yml -f compose.dev.yml up --build
 stop-dev:
 	docker compose -f compose.yml -f compose.dev.yml down
 

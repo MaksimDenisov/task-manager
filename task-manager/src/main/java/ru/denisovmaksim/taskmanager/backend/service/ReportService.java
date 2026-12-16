@@ -1,7 +1,5 @@
 package ru.denisovmaksim.taskmanager.backend.service;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -22,14 +20,16 @@ import java.util.List;
 @Slf4j
 public class ReportService {
     private final UserRepository userRepository;
-    private final ZoneId zone = ZoneId.systemDefault();
 
     public List<UserInternalResp> findUsersWithIncompleteTasksOrCompletedBetween(
             LocalDate from, LocalDate to,
             Long fromId, Integer count) {
 
-        Instant start = from.atStartOfDay(zone).toInstant();
-        Instant end = to.atTime(LocalTime.MAX).toInstant((ZoneOffset) zone);
+        ZoneId zone = ZoneId.systemDefault();
+        ZoneOffset offset = zone.getRules().getOffset(Instant.now());
+
+        Instant start = from.atStartOfDay(offset).toInstant();
+        Instant end = to.atTime(LocalTime.MAX).toInstant(offset);
 
         return userRepository.findUsersWithIncompleteTasksOrCompletedBetween(fromId, count, start, end)
                 .stream()
