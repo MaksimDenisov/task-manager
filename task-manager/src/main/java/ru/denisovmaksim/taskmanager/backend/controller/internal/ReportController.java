@@ -26,7 +26,7 @@ public class ReportController implements ReportApi {
 
     @Override
     @GetMapping("/users-tasks")
-    public ResponseEntity<UsersInternalResp> findUsersWithIncompleteTasksOrCompletedBetween(
+    public ResponseEntity<UsersInternalResp> findUsersWithIncompleteTasksOrCompletedBetweenDates(
             @RequestParam LocalDate from,
             @RequestParam LocalDate to,
             @RequestParam(required = false, defaultValue = "0") Long fromId,

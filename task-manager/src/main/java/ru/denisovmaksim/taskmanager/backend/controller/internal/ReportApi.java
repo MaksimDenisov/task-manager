@@ -33,7 +33,7 @@ public interface ReportApi {
                             schema = @Schema(implementation = UserInternalResp.class)
                     ))
     })
-    ResponseEntity<UsersInternalResp> findUsersWithIncompleteTasksOrCompletedBetween(
+    ResponseEntity<UsersInternalResp> findUsersWithIncompleteTasksOrCompletedBetweenDates(
             LocalDate from, LocalDate to,
             Long fromId, Integer count);
 

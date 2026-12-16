@@ -1,7 +1,5 @@
 package ru.denisovmaksim.taskmanager.backend.service;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -22,14 +20,17 @@ import java.util.List;
 @Slf4j
 public class ReportService {
     private final UserRepository userRepository;
-    private final ZoneId zone = ZoneId.systemDefault();
+    private final FixedTimeZoneProvider fixedTimeZoneProvider;
 
     public List<UserInternalResp> findUsersWithIncompleteTasksOrCompletedBetween(
             LocalDate from, LocalDate to,
             Long fromId, Integer count) {
 
-        Instant start = from.atStartOfDay(zone).toInstant();
-        Instant end = to.atTime(LocalTime.MAX).toInstant((ZoneOffset) zone);
+        ZoneId zoneId = fixedTimeZoneProvider.getZone();
+        ZoneOffset offset = zoneId.getRules().getOffset(Instant.now());
+
+        Instant start = from.atStartOfDay(offset).toInstant();
+        Instant end = to.atTime(LocalTime.MAX).toInstant(offset);
 
         return userRepository.findUsersWithIncompleteTasksOrCompletedBetween(fromId, count, start, end)
                 .stream()
@@ -41,15 +42,11 @@ public class ReportService {
             Long userId,
             LocalDateTime startDateTime,
             LocalDateTime endDateTime) {
-        startDateTime = ifNullGet(startDateTime, LocalDateTime.MIN);
-        endDateTime = ifNullGet(endDateTime, LocalDateTime.MAX);
-        ZoneId zone = ZoneId.systemDefault();
-        Instant start = startDateTime.atZone(zone).toInstant();
-        Instant end = endDateTime.atZone(zone).toInstant();
+        startDateTime = (startDateTime == null) ? LocalDateTime.MIN : startDateTime;
+        endDateTime = (endDateTime == null) ? LocalDateTime.MAX : endDateTime;
+        ZoneId zoneId = fixedTimeZoneProvider.getZone();
+        Instant start = startDateTime.atZone(zoneId).toInstant();
+        Instant end = endDateTime.atZone(zoneId).toInstant();
         return userRepository.getUserWithIncompleteTasksOrCompletedBetween(userId, start, end);
-    }
-
-    private LocalDateTime ifNullGet(LocalDateTime dateTime, LocalDateTime def) {
-        return (dateTime == null) ? def : dateTime;
     }
 }

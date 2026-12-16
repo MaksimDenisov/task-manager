@@ -13,6 +13,7 @@ public class ReportScheduler {
 
     @Scheduled(cron = "${app.scheduler.report-cron}")
     public void generateReports() {
-       // reportService.generateReports();
+        reportService.generateReports();
+
     }
 }

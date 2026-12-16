@@ -5,7 +5,6 @@ import org.springframework.web.service.annotation.GetExchange;
 import ru.denisovmaksim.taskmanager.scheduler.dto.UsersInternalResp;
 
 import java.time.LocalDate;
-import java.util.List;
 
 public interface TaskManagerClient {
 
